@@ -30,7 +30,7 @@ test('social metadata uses the configured domain and rejects URLs containing cre
   assert.deepEqual(siteMetadata(''), []);
   const tags = siteMetadata('https://portfolio.example');
   assert.equal(tags.find(tag => tag.attrs.rel === 'canonical').attrs.href, 'https://portfolio.example/');
-  assert.equal(tags.find(tag => tag.attrs.property === 'og:image').attrs.content, 'https://portfolio.example/about_profile-optimized.jpg');
+  assert.equal(tags.find(tag => tag.attrs.property === 'og:image').attrs.content, 'https://portfolio.example/portfolio-social-preview.jpg');
   assert.throws(() => siteMetadata('https://user:secret@example.com'));
   assert.throws(() => siteMetadata('https://example.com/path'));
 });
