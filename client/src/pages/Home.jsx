@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import DeveloperTerminal from '../components/DeveloperTerminal';
 import ProjectGrid from '../components/ProjectGrid';
 import { learningSkills, skillGroups } from '../data/skills';
 import './home-studio.css';
@@ -17,22 +18,16 @@ export default function Home() {
   return <div className="studio-page studio-home">
     <header className="studio-container studio-hero">
       <div className="studio-hero-copy">
-        <p className="studio-eyebrow"><span className="studio-small-mark" aria-hidden="true" /> GIRMA ASHETU · SOFTWARE DEVELOPER</p>
-        <h1>Useful software.<br /><span>Thoughtfully built.</span></h1>
+        <p className="studio-eyebrow"><span className="studio-small-mark" aria-hidden="true" /> DESIGN · DEVELOP · KEEP LEARNING</p>
+        <p className="orbit-hello">Hello, I’m</p><h1>Girma Ashetu<span>Full-stack developer<span className="orbit-cursor" aria-hidden="true">_</span></span></h1>
         <p className="studio-intro"><strong>I’m Girma.</strong> I turn everyday problems into responsive interfaces and connected applications—bringing the frontend, backend, and data together.</p>
         <div className="studio-actions"><a className="studio-button" href="#work-heading">Explore my work</a><a className="studio-button secondary" href="/cv.pdf" target="_blank" rel="noreferrer">View résumé</a></div>
         <div className="home-social-links" aria-label="Professional profiles"><a href="https://github.com/Girma-Ashetu" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/girma-ashetu-a146b9422" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:girme405@gmail.com">Email me</a></div>
         <div className="studio-hero-footnote"><span><small>BASED IN</small>Jimma, Ethiopia</span><span><small>MY DISCIPLINE</small>Full-stack development</span></div>
       </div>
-      <div className="studio-hero-visual home-profile-visual">
-        <div className="home-profile-card">
-          <figure className="studio-portrait">
-            <div className="home-profile-topline"><span>DEVELOPER PROFILE</span><img src="/ga-logo.png" alt="" width="28" height="28" /></div>
-            <div className="home-profile-photo"><img src="/about_profile-optimized.jpg" alt="Girma Ashetu Asefa" width="560" height="554" fetchPriority="high" /><span className="home-profile-location">Jimma, Ethiopia</span></div>
-            <figcaption><span className="home-profile-role">FULL-STACK DEVELOPMENT</span><strong>Girma Ashetu Asefa<span aria-hidden="true">.</span></strong><span>Software engineering student</span><span className="home-profile-school">Jimma Institute of Technology</span></figcaption>
-          </figure>
-          <div className="home-profile-focus"><div><span>CORE TOOLKIT</span><strong>Interfaces, APIs & databases.</strong></div><ul aria-label="Core technologies"><li>React</li><li>Node.js</li><li>MySQL</li></ul><Link className="home-profile-link" to="/about">More about me</Link></div>
-        </div>
+      <div className="orbit-hero-panel">
+        <DeveloperTerminal />
+        <Link to="/about" className="orbit-profile"><img src="/about_profile-optimized.jpg" alt="Girma Ashetu Asefa" width="64" height="64" /><span><strong>The person behind the code</strong><small>Software engineering student · Jimma Institute of Technology</small></span><span aria-hidden="true">↗</span></Link>
       </div>
     </header>
     <nav className="studio-container home-section-nav" aria-label="Explore this page"><span>TAKE A CLOSER LOOK</span><a href="#work-heading">Selected work</a><a href="#skills-heading">My toolkit</a><a href="#process-heading">My approach</a><a href="#home-contact">Get in touch</a></nav>
