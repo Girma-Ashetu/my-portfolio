@@ -1,3 +1,4 @@
+import { resumeUrl } from '../data/profileLinks';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -7,7 +8,7 @@ const destinations = [
   { title: 'Selected work', detail: 'Projects, demos & case studies', href: '/projects', keywords: 'srs student registration portfolio github' },
   { title: 'Skills & toolkit', detail: 'Technologies & ongoing learning', href: '/skills', keywords: 'react node mysql mongodb postgresql django angular nestjs' },
   { title: 'Get in touch', detail: 'Start a conversation', href: '/contact', keywords: 'email message contact' },
-  { title: 'View résumé', detail: 'Open PDF in a new tab', href: '/cv.pdf', external: true, keywords: 'cv resume download education' },
+  { title: 'View résumé', detail: 'Latest CV · request access on Google Drive', href: resumeUrl, external: true, keywords: 'cv resume download education' },
   { title: 'GitHub', detail: 'Source code & public repositories', href: 'https://github.com/Girma-Ashetu', external: true, keywords: 'code source' },
   { title: 'LinkedIn', detail: 'Connect professionally', href: 'https://www.linkedin.com/in/girma-ashetu-a146b9422', external: true, keywords: 'social connect' },
 ];
