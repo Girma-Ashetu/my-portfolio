@@ -28,7 +28,7 @@ export default function Home() {
       </div>
       <div className="orbit-hero-panel">
         <DeveloperTerminal />
-        <Link to="/about" className="orbit-profile"><img src="/about_profile-optimized.jpg" alt="Girma Ashetu Asefa" width="64" height="64" /><span><strong>The person behind the code</strong><small>Software engineering student · Jimma Institute of Technology</small></span><span aria-hidden="true">↗</span></Link>
+        <Link to="/about" className="orbit-profile"><img src="/profile-thumbnail.jpg" alt="Girma Ashetu Asefa" width="64" height="64" decoding="async" /><span><strong>The person behind the code</strong><small>Software engineering student · Jimma Institute of Technology</small></span><span aria-hidden="true">↗</span></Link>
       </div>
     </header>
     <nav className="studio-container home-section-nav" aria-label="Explore this page"><span>TAKE A CLOSER LOOK</span><a href="#work-heading">Selected work</a><a href="#skills-heading">My toolkit</a><a href="#process-heading">My approach</a><a href="#home-contact">Get in touch</a></nav>

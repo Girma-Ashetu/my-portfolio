@@ -116,3 +116,9 @@ body{font-size:1rem;line-height:1.75}
 .evidence-projects h3{font-size:1.3rem;margin:0 0 16px}.evidence-projects p{font-size:.95rem}.evidence-projects .evidence-stack{font-size:.82rem;color:var(--studio-accent)}
 .evidence-projects a{display:inline-flex;align-items:center;gap:18px;min-height:44px;font-size:.9rem;font-weight:600}
 @media(max-width:700px){.evidence-projects{grid-template-columns:1fr}.evidence-projects article{padding:22px}.skills-evidence{padding-block:32px}}
+
+/* Keep atmospheric movement on composited layers, without repainting SVG strokes. */
+.orbit-ambient .orbit-flow{animation:none;stroke-dasharray:none}
+.studio-page p,.studio-dialog p{text-wrap:wrap}
+.studio-home>.studio-section{content-visibility:auto;contain-intrinsic-size:auto 700px}
+@media(max-width:700px){.orbit-ribbons{animation:none}.orbit-ambient .orbit-aura{will-change:auto}}
