@@ -10,6 +10,10 @@ export function siteMetadata(siteUrl) {
   return [
     { tag: 'link', attrs: { rel: 'canonical', href: origin + '/' }, injectTo: 'head' },
     ...['og:url', 'twitter:url'].map(property => ({ tag: 'meta', attrs: { [property.startsWith('og:') ? 'property' : 'name']: property, content: origin + '/' }, injectTo: 'head' })),
-    ...['og:image', 'twitter:image'].map(property => ({ tag: 'meta', attrs: { [property.startsWith('og:') ? 'property' : 'name']: property, content: origin + '/about_profile-optimized.jpg' }, injectTo: 'head' })),
+    { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' }, injectTo: 'head' },
+    { tag: 'meta', attrs: { property: 'og:image:height', content: '630' }, injectTo: 'head' },
+    { tag: 'meta', attrs: { property: 'og:image:type', content: 'image/jpeg' }, injectTo: 'head' },
+    { tag: 'meta', attrs: { name: 'twitter:image:alt', content: 'Girma Ashetu Asefa — full-stack developer. Interfaces, APIs, and databases.' }, injectTo: 'head' },
+    ...['og:image', 'twitter:image'].map(property => ({ tag: 'meta', attrs: { [property.startsWith('og:') ? 'property' : 'name']: property, content: origin + '/portfolio-social-preview.jpg' }, injectTo: 'head' })),
   ];
 }
