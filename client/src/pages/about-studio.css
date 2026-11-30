@@ -32,6 +32,8 @@
 .about-principle-grid svg{width:34px;height:34px;color:var(--studio-accent);margin-bottom:18px}
 .about-principle-grid h3{font-size:1.3rem;margin:0 0 16px;line-height:1.3}
 .about-principle-grid p{font-size:1rem;line-height:1.85;margin:0}
+.about-path{padding-block:56px 8px;border-top:1px solid var(--studio-line)}
+.about-path .education-path{margin-top:8px}
 .about-learning{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;padding-block:64px}
 .about-learning h2{font-size:2.3rem;line-height:1.15}
 .about-learning p{font-size:1rem;line-height:1.85;max-width:490px}

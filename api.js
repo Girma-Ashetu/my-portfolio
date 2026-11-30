@@ -22,6 +22,7 @@ app.use(cors());
 app.use(express.json());
 
 // Routes
+require('./screenshot-routes').registerScreenshotRoutes(app, { db, auth });
 registerProjectRoutes(app, { db, auth });
 
 

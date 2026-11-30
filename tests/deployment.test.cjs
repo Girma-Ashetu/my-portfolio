@@ -61,7 +61,7 @@ test('database bootstrap preserves existing records and inserts no default crede
   const path = require('node:path');
   const schema = fs.readFileSync(path.join(__dirname, '../schema.sql'), 'utf8').replace(/^--.*$/gm, '');
   const statements = schema.split(';').map(value => value.trim()).filter(Boolean);
-  assert.equal(statements.length, 3);
+  assert.equal(statements.length, 4);
   for (const statement of statements) assert.match(statement, /^CREATE TABLE IF NOT EXISTS\s/i);
   assert.doesNotMatch(schema, /\b(DROP|TRUNCATE|DELETE|INSERT)\b/i);
 });

@@ -1,0 +1,21 @@
+.project-story{padding-block:48px 88px;max-width:980px}
+.project-story-back{margin:0 0 22px}
+.project-story-back a{text-decoration:none;font-weight:650}
+.project-story-visual{border:1px solid var(--studio-line);border-radius:18px;overflow:hidden;background:var(--studio-raised)}
+.project-story-visual.is-expanded .studio-dialog-image img,.project-story-visual.is-expanded img{max-height:none;object-fit:contain}
+.project-story-fit{margin-top:14px}
+.project-story-head h1{font-size:clamp(2.6rem,5vw,4.2rem);margin:8px 0 18px}
+.project-story .studio-detail-description{font-size:1.05rem;max-width:68ch}
+.project-story .case-study-overview{margin-top:28px}
+.project-story-actions{margin-top:22px}
+.project-share-status{min-height:1.4em;font-size:.85rem}
+.project-story .studio-case-study{margin-top:12px}
+.project-story .studio-case-study>section{display:grid;grid-template-columns:36px minmax(0,1fr);gap:16px;padding-block:26px;border-top:1px solid var(--studio-line)}
+.project-story .studio-case-study h2{margin:0 0 10px;font-size:1.45rem;scroll-margin-top:110px}
+.project-story .studio-case-study p{margin:0;max-width:68ch}
+.project-story .case-study-contact{margin-top:12px}
+.project-story .case-study-contact h2{font-size:1.7rem;margin:0 0 8px}
+@media(max-width:700px){
+  .project-story{padding-block:32px 64px}
+  .project-story .studio-case-study>section{grid-template-columns:1fr;gap:8px}
+}

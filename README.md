@@ -31,7 +31,7 @@ A missing `https://` prefix is added to ordinary domain names. Invalid URLs and 
 
 Saved changes invalidate the catalogue cache in the current tab and notify other tabs. Refocusing the portfolio also refreshes the catalogue. Older requests cannot overwrite newer saved demo data.
 
-A demo URL opens an application or walkthrough you have already published elsewhere; adding the URL does not host that application inside this portfolio. Screenshots should use a public URL or a file placed in `client/public`. This studio uses URL-based screenshots so it works with both persistent Express hosting and Vercel serverless hosting.
+A demo URL opens an application or walkthrough you have already published elsewhere; adding the URL does not host that application inside this portfolio. Screenshots can use an upload, a public URL, or a file placed in `client/public`. Studio also accepts JPG, PNG, and WebP uploads up to 10 MB. The browser resizes them to at most 1,800 pixels and compresses them to WebP under 700 KB. Uploads are stored in the existing MySQL-compatible database, so they persist on Vercel without filesystem storage or an extra account. The app creates the additive `project_screenshots` table on first upload; if the app database user cannot create tables, apply its definition from `schema.sql` with your database administrator. Save the project after uploading to attach the screenshot. Unattached and draft screenshots require Studio authentication; only screenshots referenced by a published, non-trashed project are public. Replacing an image retains the previous stored image; it is not automatically deleted.
 
 ## Database setup
 

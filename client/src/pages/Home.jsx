@@ -22,7 +22,7 @@ export default function Home() {
         <p className="studio-eyebrow"><span className="studio-small-mark" aria-hidden="true" /> DESIGN · DEVELOP · KEEP LEARNING</p>
         <p className="orbit-hello">Hello, I’m</p><h1>Girma Ashetu<span>Full-stack developer<span className="orbit-cursor" aria-hidden="true">_</span></span></h1>
         <p className="studio-intro"><strong>I’m Girma.</strong> I turn everyday problems into responsive interfaces and connected applications—bringing the frontend, backend, and data together.</p>
-        <div className="studio-actions"><a className="studio-button" href="#work-heading">Explore my work</a><a className="studio-button secondary" href={resumeUrl} target="_blank" rel="noreferrer">View CV · request access</a></div>
+        <div className="studio-actions"><a className="studio-button" href="#work-heading">Explore my work</a><a className="studio-button secondary" href={resumeUrl} download>Download CV</a></div>
         <div className="home-social-links" aria-label="Professional profiles"><a href="https://github.com/Girma-Ashetu" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/girma-ashetu-a146b9422" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:girme405@gmail.com">Email me</a></div>
         <div className="studio-hero-footnote"><span><small>BASED IN</small>Jimma, Ethiopia</span><span><small>MY DISCIPLINE</small>Full-stack development</span></div>
       </div>
