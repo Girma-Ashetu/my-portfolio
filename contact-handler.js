@@ -1,7 +1,14 @@
-function createContactHandler({ db, notify }) {
+function createContactHandler({ db, notify, allow }) {
   return async (req, res) => {
     const { name, email, message } = req.body || {};
     if (![name, email, message].every(value => typeof value === 'string' && value.trim()) || name.length > 120 || email.length > 254 || message.length > 10000 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ message: 'Enter your name, a valid email address, and your message.' });
+    if (allow) {
+      const decision = allow(req);
+      if (decision?.ok === false) {
+        res.setHeader('Retry-After', String(decision.retryAfter || 60));
+        return res.status(429).json({ message: 'Too many messages from this connection. Please wait a little while, or email girme405@gmail.com directly.' });
+      }
+    }
     let stored = false;
     try {
       const [result] = await db.query('INSERT INTO messages (name, email, message) VALUES (?, ?, ?)', [name.trim(), email.trim(), message.trim()]);

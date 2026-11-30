@@ -8,6 +8,7 @@ const { registerProjectRoutes } = require('./project-routes');
 const { registerMessageRoutes } = require('./message-routes');
 const { createAdminLogin } = require('./admin-auth');
 const { createContactHandler } = require('./contact-handler');
+const { createContactLimiter, contactClientKey } = require('./contact-rate');
 require('dotenv').config();
 
 // ── Email Helpers ──
@@ -29,7 +30,8 @@ registerProjectRoutes(app, { db, auth });
 
 
 // Submit a contact message (Public)
-app.post('/api/messages', createContactHandler({ db, notify: sendContactNotification }));
+const allowContact = createContactLimiter();
+app.post('/api/messages', createContactHandler({ db, notify: sendContactNotification, allow: req => allowContact(contactClientKey(req)) }));
 
 // Admin Login
 app.post('/api/admin/login', createAdminLogin({ db }));
