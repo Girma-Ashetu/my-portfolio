@@ -1,7 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { normalizeProject } = require('../project-fields');
-const base = { title: ' App ', description: 'A useful app', technologies: 'React' };
+const base = { title: ' App ', description: 'A useful app', technologies: 'React', publication_status: 'published' };
 test('accepts projects without a public demo or source', () => {
   const project = normalizeProject(base);
   assert.equal(project.title, 'App');
@@ -21,4 +21,11 @@ test('rejects unsafe, malformed and excessive URLs', () => {
 test('requires meaningful core project fields', () => {
   assert.throws(() => normalizeProject({ ...base, title: ' ' }));
   assert.throws(() => normalizeProject({ ...base, description: '' }));
+});
+
+
+test('a draft needs only a title, while publishing requires project details', () => {
+ assert.equal(normalizeProject({ title: 'Work in progress' }).publication_status, 'draft');
+ assert.throws(() => normalizeProject({ title: 'Work in progress', publication_status: 'published' }), /before publishing/);
+ assert.throws(() => normalizeProject({ title: '', publication_status: 'draft' }), /title is required/);
 });

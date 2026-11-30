@@ -9,11 +9,13 @@ test('upgrades an existing database once, without dropping project data', async 
   assert.equal(calls.filter(sql => sql.startsWith('SELECT')).length, 1);
   assert.ok(calls.some(sql => sql.includes('ADD COLUMN demo_url')));
   assert.ok(calls.some(sql => sql.includes('ADD COLUMN long_description')));
+  assert.ok(calls.some(sql => sql.includes("publication_status VARCHAR(16) NOT NULL DEFAULT 'published'")));
+  assert.ok(calls.some(sql => sql.includes('ADD COLUMN deleted_at DATETIME NULL')));
   assert.ok(calls.every(sql => !/DROP|DELETE|TRUNCATE/.test(sql)));
 });
 test('already migrated databases do not perform schema writes', async () => {
   const calls = [];
-  const db = { query: async sql => { calls.push(sql); return [[{ COLUMN_NAME: 'link', CHARACTER_MAXIMUM_LENGTH: 2048 }, { COLUMN_NAME: 'demo_url' }, { COLUMN_NAME: 'long_description' }, { COLUMN_NAME: 'case_study' }, { COLUMN_NAME: 'featured' }]]; } };
+  const db = { query: async sql => { calls.push(sql); return [[{ COLUMN_NAME: 'link', CHARACTER_MAXIMUM_LENGTH: 2048 }, { COLUMN_NAME: 'demo_url' }, { COLUMN_NAME: 'long_description' }, { COLUMN_NAME: 'case_study' }, { COLUMN_NAME: 'featured' }, { COLUMN_NAME: 'publication_status' }, { COLUMN_NAME: 'deleted_at' }]]; } };
   await ensureProjectSchema(db);
   assert.equal(calls.length, 1);
 });

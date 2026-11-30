@@ -20,6 +20,6 @@ function projectRecord(row) {
   if (!row) return row;
   let study = {};
   try { study = normalizeCaseStudy(row.case_study); } catch { /* Older malformed notes must not break the public catalogue. */ }
-  return { ...row, case_study: study, featured: row.featured === true || Number(row.featured) === 1 };
+  return { ...row, publication_status: row.publication_status || 'published', deleted_at: row.deleted_at || null, case_study: study, featured: row.featured === true || Number(row.featured) === 1 };
 }
 module.exports = { normalizeCaseStudy, projectRecord };
