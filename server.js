@@ -8,6 +8,8 @@ const { registerProjectRoutes } = require('./project-routes');
 const { registerMessageRoutes } = require('./message-routes');
 const { createAdminLogin } = require('./admin-auth');
 const { createContactHandler } = require('./contact-handler');
+const { createContactLimiter, contactClientKey } = require('./contact-rate');
+const { applyShareMeta, sitemapXml, projectSlug, listedProjects, siteOrigin } = require('./share-meta');
 require('dotenv').config();
 
 // ── Email Transporter ────────────────────────────────────────────────────────
@@ -46,6 +48,33 @@ const clientDistPath = fs.existsSync(path.join(__dirname, 'dist', 'index.html'))
   ? path.join(__dirname, 'dist')
   : path.join(__dirname, 'client', 'dist');
 
+const allowContact = createContactLimiter();
+async function catalogueForSharing() {
+  try {
+    const [rows] = await db.query("SELECT title, description, long_description, link, image_url FROM projects WHERE publication_status = 'published' AND deleted_at IS NULL");
+    const listed = listedProjects(rows);
+    if (listed.length) return listed;
+  } catch { /* The built-in catalogue remains available while the database is offline. */ }
+  const { fallbackProjects } = await import('./client/src/data/projects.js');
+  return listedProjects(fallbackProjects);
+}
+function requestOrigin(req) {
+  if (process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL) return siteOrigin();
+  return `${req.headers['x-forwarded-proto'] || req.protocol || 'http'}://${req.get('host')}`;
+}
+app.get('/sitemap.xml', async (req, res) => {
+  res.type('application/xml');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.send(sitemapXml(requestOrigin(req), await catalogueForSharing()));
+});
+app.get('/projects/:slug', async (req, res, next) => {
+  const indexFile = path.join(clientDistPath, 'index.html');
+  if (!fs.existsSync(indexFile)) return next();
+  const project = (await catalogueForSharing()).find(item => projectSlug(item) === req.params.slug);
+  if (!project) return next();
+  res.setHeader('Cache-Control', 'no-cache');
+  res.type('html').send(applyShareMeta(fs.readFileSync(indexFile, 'utf8'), { project, origin: requestOrigin(req), path: '/projects/' + req.params.slug }));
+});
 app.use('/uploads', express.static(uploadDir));
 app.use(express.static(clientDistPath, {
   setHeaders(res, filePath) {
@@ -63,7 +92,7 @@ registerProjectRoutes(app, { db, auth, upload });
 
 
 // Submit a contact message (Public)
-app.post('/api/messages', createContactHandler({ db, notify: sendContactNotification }));
+app.post('/api/messages', createContactHandler({ db, notify: sendContactNotification, allow: req => allowContact(contactClientKey(req)) }));
 
 // Admin Login
 app.post('/api/admin/login', createAdminLogin({ db }));

@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /api/
+
+Sitemap: https://my-portfolio-ac-0af9.vercel.app/sitemap.xml
