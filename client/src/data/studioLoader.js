@@ -6,7 +6,7 @@ export async function loadStudioSections(request) {
     return data;
   };
   const results = await Promise.allSettled([
-    readList('/api/projects'),
+    readList('/api/admin/projects'),
     readList('/api/admin/messages'),
   ]);
   return Object.fromEntries(['projects', 'messages'].map((key, index) => [key,

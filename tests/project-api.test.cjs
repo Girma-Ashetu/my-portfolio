@@ -2,16 +2,19 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { createProjectHandlers } = require('../project-routes');
 function response() { return { code: 200, headers: {}, setHeader(key,value) { this.headers[key] = value; }, status(code) { this.code = code; return this; }, json(body) { this.body = body; return this; } }; }
-const body = { title: 'Test app', description: 'A useful application', technologies: 'React, NestJS', link: 'https://github.com/example/app', demo_url: 'https://example.com/demo', image_url: 'bank.png' };
+const body = { title: 'Test app', description: 'A useful application', technologies: 'React, NestJS', publication_status: 'published', link: 'https://github.com/example/app', demo_url: 'https://example.com/demo', image_url: 'bank.png' };
 function fixture() {
   let rows = [];
   const calls = [];
   const db = { query: async (sql, values = []) => {
     calls.push({ sql, values });
-    if (sql.startsWith('INSERT')) { rows.push({ ...body, id: 12, title: values[0], description: values[1], long_description: values[2], technologies: values[3], link: values[4], demo_url: values[5], image_url: values[6], case_study: values[7], featured: values[8] }); return [{ insertId: 12, affectedRows: 1 }]; }
+    if (sql.startsWith('INSERT')) { rows.push({ ...body, id: 12, title: values[0], description: values[1], long_description: values[2], technologies: values[3], link: values[4], demo_url: values[5], image_url: values[6], case_study: values[7], featured: values[8], publication_status: values[9], deleted_at: null }); return [{ insertId: 12, affectedRows: 1 }]; }
+    if (sql.startsWith('UPDATE projects SET deleted_at=CURRENT_TIMESTAMP')) { const row = rows.find(item => item.id === Number(values[0]) && !item.deleted_at); if (row) row.deleted_at = '2026-11-30 12:00:00'; return [{ affectedRows: row ? 1 : 0 }]; }
+    if (sql.startsWith('UPDATE projects SET deleted_at=NULL')) { const row = rows.find(item => item.id === Number(values[0]) && item.deleted_at); if (row) { row.deleted_at = null; row.publication_status = 'draft'; } return [{ affectedRows: row ? 1 : 0 }]; }
     if (sql.startsWith('UPDATE projects SET demo_url')) { const row = rows.find(item => item.id === Number(values[1])); if (row) row.demo_url = values[0]; return [{ affectedRows: row ? 1 : 0 }]; }
-    if (sql.startsWith('UPDATE')) { const row = rows.find(item => item.id === Number(values[9])); if (row) Object.assign(row, { title: values[0], description: values[1], long_description: values[2], technologies: values[3], link: values[4], demo_url: values[5], image_url: values[6], case_study: values[7], featured: values[8] }); return [{ affectedRows: row ? 1 : 0 }]; }
+    if (sql.startsWith('UPDATE')) { const row = rows.find(item => item.id === Number(values[10])); if (row) Object.assign(row, { title: values[0], description: values[1], long_description: values[2], technologies: values[3], link: values[4], demo_url: values[5], image_url: values[6], case_study: values[7], featured: values[8], publication_status: values[9], deleted_at: null }); return [{ affectedRows: row ? 1 : 0 }]; }
     if (sql.startsWith('DELETE')) { const before = rows.length; rows = rows.filter(row => row.id !== Number(values[0])); return [{ affectedRows: before - rows.length }]; }
+    if (sql.includes("WHERE publication_status = 'published' AND deleted_at IS NULL")) return [rows.filter(row => row.publication_status === 'published' && !row.deleted_at).map(row => ({ ...row }))];
     return [values.length ? rows.filter(row => row.id === Number(values[0])).map(row => ({ ...row })) : rows.map(row => ({ ...row }))];
   } };
   const handlers = createProjectHandlers({ db, ensureSchema: async () => {} });
@@ -69,4 +72,62 @@ test('case studies and feature priority survive save, read, and demo edits', asy
  assert.deepEqual(edited.body.project.case_study, study); assert.equal(edited.body.project.featured, true);
  const updated = response(); await handlers.save({ method: 'PUT', params: { id: '12' }, body: { ...body, featured: false, case_study: { ...study, outcome: 'Updated result' } } }, updated);
  assert.equal(updated.body.project.featured, false); assert.equal(updated.body.project.case_study.outcome, 'Updated result');
+});
+
+
+test('new API projects default to private drafts and never appear publicly', async () => {
+ const { handlers } = fixture();
+ const created = await create(handlers, { ...body, publication_status: undefined });
+ assert.equal(created.body.project.publication_status, 'draft');
+ const publicList = response(); await handlers.list({}, publicList);
+ assert.deepEqual(publicList.body, []);
+ const adminList = response(); await handlers.adminList({}, adminList);
+ assert.equal(adminList.body.length, 1);
+});
+
+test('publishing, trash, restore, and republishing preserve project contents', async () => {
+ const { handlers, calls } = fixture(); await create(handlers);
+ const removed = response(); await handlers.remove({ params: { id: '12' } }, removed);
+ assert.equal(removed.code, 200); assert.ok(removed.body.project.deleted_at);
+ const hidden = response(); await handlers.list({}, hidden); assert.deepEqual(hidden.body, []);
+ const admin = response(); await handlers.adminList({}, admin); assert.equal(admin.body.length, 1);
+ const edit = response(); await handlers.save({ method: 'PUT', params: { id: '12' }, body }, edit); assert.equal(edit.code, 409);
+ const demo = response(); await handlers.demo({ params: { id: '12' }, body: { demo_url: 'https://example.com/changed' } }, demo); assert.equal(demo.code, 409);
+ const restored = response(); await handlers.restore({ params: { id: '12' } }, restored);
+ assert.equal(restored.body.project.publication_status, 'draft'); assert.equal(restored.body.project.deleted_at, null);
+ assert.equal(restored.body.project.demo_url, body.demo_url); assert.equal(restored.body.project.title, body.title);
+ const stillHidden = response(); await handlers.list({}, stillHidden); assert.deepEqual(stillHidden.body, []);
+ const publish = response(); await handlers.save({ method: 'PUT', params: { id: '12' }, body }, publish);
+ const visible = response(); await handlers.list({}, visible); assert.equal(visible.body.length, 1);
+ assert.ok(calls.every(call => !call.sql.startsWith('DELETE')));
+});
+
+test('editing without visibility cannot accidentally publish an existing draft', async () => {
+ const { handlers } = fixture(); await create(handlers, { ...body, publication_status: 'draft' });
+ const updated = response(); await handlers.save({ method: 'PUT', params: { id: '12' }, body: { ...body, publication_status: undefined } }, updated);
+ assert.equal(updated.body.project.publication_status, 'draft');
+ const invalid = await create(handlers, { ...body, publication_status: 'public-ish' }); assert.equal(invalid.code, 400);
+});
+
+test('missing and already restored projects cannot report successful recovery', async () => {
+ const { handlers } = fixture(); await create(handlers);
+ const active = response(); await handlers.restore({ params: { id: '12' } }, active); assert.equal(active.code, 404);
+ const missing = response(); await handlers.remove({ params: { id: '999' } }, missing); assert.equal(missing.code, 404);
+ const invalid = response(); await handlers.restore({ params: { id: '-1' } }, invalid); assert.equal(invalid.code, 400);
+});
+
+test('public listing fails closed when lifecycle migration cannot complete', async () => {
+ let selected = false;
+ const handlers = createProjectHandlers({ db: { query: async () => { selected = true; return [[{ publication_status: 'draft', title: 'Private idea' }]]; } }, ensureSchema: async () => { throw new Error('migration unavailable'); } });
+ const res = response(); await handlers.list({}, res);
+ assert.equal(res.code, 503); assert.equal(selected, false);
+});
+
+test('admin catalogue and recovery routes always require authentication', () => {
+ const { registerProjectRoutes } = require('../project-routes');
+ const routes = [];
+ const app = Object.fromEntries(['get','post','put','patch','delete'].map(method => [method, (path,...handlers) => routes.push({ method,path,handlers })]));
+ const auth = () => {};
+ registerProjectRoutes(app, { db: {}, auth });
+ for (const route of routes.filter(route => route.path.startsWith('/api/admin/'))) assert.equal(route.handlers[0], auth, route.path);
 });

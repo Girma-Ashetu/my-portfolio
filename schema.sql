@@ -13,6 +13,8 @@ CREATE TABLE IF NOT EXISTS projects (
     image_url VARCHAR(255),
     case_study TEXT,
     featured TINYINT(1) NOT NULL DEFAULT 0,
+    publication_status VARCHAR(16) NOT NULL DEFAULT 'published',
+    deleted_at DATETIME NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 

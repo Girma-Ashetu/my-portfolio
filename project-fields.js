@@ -11,7 +11,10 @@ function normalizeDemoUrl(value) {
 function normalizeProject(body = {}) {
   const fields = ['title', 'description', 'long_description', 'technologies', 'link', 'demo_url', 'image_url'];
   const project = Object.fromEntries(fields.map(key => [key, String(body[key] || '').trim()]));
-  if (!project.title || !project.description || !project.technologies) throw new Error('Title, description, and technologies are required.');
+  if (body.publication_status !== undefined && !['draft', 'published'].includes(body.publication_status)) throw new Error('Choose Draft or Published for the project visibility.');
+  project.publication_status = body.publication_status || 'draft';
+  if (!project.title) throw new Error('A project title is required.');
+  if (project.publication_status === 'published' && (!project.description || !project.technologies)) throw new Error('Add a description and technologies before publishing.');
   if (project.description.length > 2000 || project.long_description.length > 12000) throw new Error('Keep the short description under 2,000 characters and the project story under 12,000 characters.');
   project.link = normalizeDemoUrl(project.link);
   project.demo_url = normalizeDemoUrl(project.demo_url);

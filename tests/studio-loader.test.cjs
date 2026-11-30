@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 test('a failed inbox does not hide projects or their demo controls', async () => {
   const { loadStudioSections } = await import('../client/src/data/studioLoader.js');
   const result = await loadStudioSections(async path => {
-    if (path === '/api/projects') return [{ id: 7, title: 'Student records' }];
+    if (path === '/api/admin/projects') return [{ id: 7, title: 'Student records' }];
     throw new Error('Inbox unavailable');
   });
   assert.equal(result.projects.data[0].id, 7);
@@ -15,7 +15,7 @@ test('a failed inbox does not hide projects or their demo controls', async () =>
 test('a failed project list is an error, not an empty portfolio', async () => {
   const { loadStudioSections } = await import('../client/src/data/studioLoader.js');
   const result = await loadStudioSections(async path => {
-    if (path === '/api/projects') throw new Error('Database unavailable');
+    if (path === '/api/admin/projects') throw new Error('Database unavailable');
     return [];
   });
   assert.equal(result.projects.data, null);
@@ -25,7 +25,7 @@ test('a failed project list is an error, not an empty portfolio', async () => {
 
 test('malformed list responses are rejected independently', async () => {
   const { loadStudioSections } = await import('../client/src/data/studioLoader.js');
-  const result = await loadStudioSections(async path => path === '/api/projects' ? {} : []);
+  const result = await loadStudioSections(async path => path === '/api/admin/projects' ? {} : []);
   assert.match(result.projects.error, /invalid list/);
   assert.equal(result.messages.error, null);
 });
