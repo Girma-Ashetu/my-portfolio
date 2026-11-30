@@ -1,0 +1,16 @@
+.education-page{padding-block:64px 80px}
+.education-intro{display:grid;grid-template-columns:1.4fr .8fr;gap:48px;align-items:end;margin-bottom:48px}
+.education-intro h1{font-size:clamp(2.8rem,5vw,4.6rem);margin:12px 0 0}
+.education-intro>p{margin:0;max-width:36ch}
+.education-path{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.education-path li{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;padding:28px 0;border-top:1px solid var(--studio-line)}
+.education-path span{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--studio-accent);padding-top:6px}
+.education-path h3{margin:0 0 6px;font-size:1.45rem}
+.education-place{margin:0 0 10px;color:var(--studio-text);font-weight:600}
+.education-path p{margin:0;max-width:68ch}
+.education-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+@media(max-width:700px){
+  .education-page{padding-block:40px 56px}
+  .education-intro{grid-template-columns:1fr;gap:16px}
+  .education-path li{grid-template-columns:1fr;gap:8px;padding:22px 0}
+}

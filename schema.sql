@@ -33,3 +33,10 @@ CREATE TABLE IF NOT EXISTS admins (
     username VARCHAR(255) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL
 );
+
+-- Optimized screenshots persist across Vercel deployments.
+CREATE TABLE IF NOT EXISTS project_screenshots (
+    id CHAR(36) PRIMARY KEY,
+    content MEDIUMBLOB NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

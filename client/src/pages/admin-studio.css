@@ -25,3 +25,7 @@
 .studio-recovery-banner .studio-actions{flex-shrink:0;flex-direction:column;align-items:stretch;margin:0}
 .studio-recovery-login{padding:16px;border:1px solid var(--studio-line);border-radius:10px;background:var(--studio-raised);font-size:.9rem}
 @media(max-width:800px){.studio-recovery-banner{flex-direction:column;align-items:stretch}.studio-recovery-banner .studio-actions{flex-direction:row;flex-wrap:wrap}.studio-recovery-banner .studio-actions button{flex:1 1 180px}}
+
+.studio-screenshot-upload { padding: 1.2rem; margin-block: 1.5rem; border: 1px dashed var(--studio-border); border-radius: 14px; }
+.studio-screenshot-upload input[type="file"] { width: 100%; max-width: 100%; padding: .75rem; }
+.studio-screenshot-upload input::file-selector-button { margin-right: 1rem; padding: .6rem .9rem; border-radius: 8px; border: 0; font: inherit; cursor: pointer; }

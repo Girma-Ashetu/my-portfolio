@@ -23,7 +23,7 @@
 .work-page .studio-card-content p{font-size:1rem;line-height:1.8}
 .work-page .studio-card-links{gap:22px;padding-top:24px}
 .work-page .studio-card-links a,.work-page .studio-card-links button{font-size:.875rem}
-.work-page .studio-project-card.is-featured{background:linear-gradient(120deg,#d1f99607,transparent 75%),var(--studio-surface)}
+.work-page .studio-project-card.is-featured{background:linear-gradient(120deg,color-mix(in srgb,var(--studio-accent) 12%,transparent),transparent 72%),var(--studio-surface)}
 .work-page .studio-work-grid>.studio-project-card:last-child:nth-child(odd):not(.is-featured){display:flex;grid-column:auto}
 .work-page .studio-work-grid>.studio-project-card:last-child:nth-child(odd):not(.is-featured) .studio-image-button{min-height:0}
 .work-page .studio-work-grid>.studio-project-card:last-child:nth-child(odd):not(.is-featured) .interface-scene{min-height:0}

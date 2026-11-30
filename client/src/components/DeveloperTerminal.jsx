@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 const answers = {
   help: 'Try: about · skills · projects · contact · clear',
   about: 'Girma Ashetu Asefa. Software engineering student at Jimma Institute of Technology. I connect interfaces, APIs, and databases.',
-  skills: 'React · JavaScript · Node.js · Express · MySQL. Also learned PostgreSQL and MongoDB. Exploring NestJS, Django, Angular, and TypeScript.',
+  skills: 'React · JavaScript · Node.js · Express · MySQL. Studying NestJS, Django, and Angular. Java and Python are coursework.',
   projects: 'Explore the SOS Student Record System and Developer Portfolio below.',
   contact: 'Let’s connect: girme405@gmail.com',
 };

@@ -10,9 +10,9 @@
 }
 :root {
   --studio-error:#ffb4a8;
-  --studio-bg:#101715; --studio-surface:#18221e; --studio-raised:#202e27;
-  --studio-text:#f0f6f2; --studio-muted:#b0bfb6; --studio-line:#34463b;
-  --studio-accent:#c9eea5; --studio-button:#c9eea5; --studio-button-text:#172a1d;
+  --studio-bg:#100e0c; --studio-surface:#1b1714; --studio-raised:#26211c;
+  --studio-text:#f7f3ee; --studio-muted:#c9beb2; --studio-line:#3f362e;
+  --studio-accent:#e4c4a1; --studio-button:#e4c4a1; --studio-button-text:#24180f;
   --studio-shadow:0 10px 32px #00000012;
   --primary:var(--studio-accent); --secondary:#9cbde5; --accent:#bcafe4;
   --bg-deep:var(--studio-bg); --text-main:var(--studio-text); --text-dim:var(--studio-muted);
@@ -20,9 +20,9 @@
 }
 :root[data-theme=light] {
   --studio-error:#9b2c24;
-  --studio-bg:#f5f8f6; --studio-surface:#ffffff; --studio-raised:#eaf1ec;
-  --studio-text:#1a3026; --studio-muted:#52685d; --studio-line:#d2dfd6; --studio-accent:#2c6244;
-  --studio-button:#28563d; --studio-button-text:#ffffff;
+  --studio-bg:#f7f3ec; --studio-surface:#fffdf9; --studio-raised:#f0e7db;
+  --studio-text:#241c16; --studio-muted:#5c5146; --studio-line:#ddcfc0; --studio-accent:#7a4b1d;
+  --studio-button:#6d4319; --studio-button-text:#ffffff;
   --studio-shadow:0 10px 32px #193c2810;
   color-scheme:light;
 }
@@ -107,7 +107,9 @@ main{min-height:65vh}
 .studio-card-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:ui-monospace,monospace;font-size:.75rem;letter-spacing:.1em;color:var(--studio-muted)}
 .studio-demo-badge{letter-spacing:0;font-family:system-ui,sans-serif;font-size:.75rem;color:var(--studio-accent)}
 .studio-card-content h3{font-size:1.75rem;margin:24px 0 16px}
-.studio-title-button{border:0;padding:0;background:none;color:var(--studio-text);font:inherit;letter-spacing:inherit;text-align:left}
+.studio-title-button{border:0;padding:0;background:none;color:var(--studio-text);font:inherit;letter-spacing:inherit;text-align:left;text-decoration:none}
+a.studio-title-button:hover{color:var(--studio-accent)}
+a.studio-image-button{text-decoration:none;color:inherit}
 .studio-card-content p{font-size:1rem;line-height:1.85;margin:0 0 24px}
 .studio-tags{display:flex;gap:8px;flex-wrap:wrap}
 .studio-tags span{font-size:.76rem;padding:5px 10px;border:1px solid var(--studio-line);border-radius:5px;color:var(--studio-muted);line-height:1.5}
