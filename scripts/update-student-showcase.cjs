@@ -18,7 +18,7 @@ const { createProjectHandlers } = require('../project-routes');
     await handlers.save({ method: 'PUT', params: { id: String(rows[0].id) }, body: studentShowcase }, response);
     if (response.code !== 200 || !response.body?.project?.featured) throw new Error(response.body?.message || 'Showcase update could not be verified.');
     console.log('Student showcase updated: verified web stack, project repository, actual login screenshot, structured case study, featured first.');
-    console.log('The demo URL remains empty. The previous record is backed up in .local/student-showcase-before.json.');
+    console.log('The staging demo URL is preserved. The previous record is backed up in .local/student-showcase-before.json.');
   } catch (err) { console.error('Student showcase update failed:', err.code || err.message); process.exitCode = 1; }
   finally { await db.end(); }
 })();
