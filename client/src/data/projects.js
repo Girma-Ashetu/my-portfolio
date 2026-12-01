@@ -1,4 +1,5 @@
 import { studentShowcase } from './studentShowcase.js';
+import { phmsShowcase } from './phmsShowcase.js';
 
 function hasCaseStudy(value) {
   let study = value;
@@ -28,6 +29,7 @@ const portfolioShowcase = {
 export const fallbackProjects = [
   { id: 'student-records', ...studentShowcase },
   { id: 'developer-portfolio', ...portfolioShowcase },
+  { id: 'photo-house-management', ...phmsShowcase },
 ];
 
 export function safeUrl(value) {
