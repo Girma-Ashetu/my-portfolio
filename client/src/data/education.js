@@ -31,6 +31,17 @@ export const educationPath = [
     text: 'A public site for selected work, with an authenticated studio for project notes, screenshots, and demo links.',
   },
   {
+    period: 'Application project',
+    title: 'Photo House Management System',
+    place: 'Angular, NestJS, and PostgreSQL',
+    status: 'Deployed demo',
+    tags: ['Angular', 'NestJS', 'PostgreSQL'],
+    href: '/projects/photo-house-management-system',
+    action: 'Explore the PHMS build',
+    demo: 'https://phms-delta.vercel.app/',
+    text: 'A staff application connecting photography-studio orders, payments, production files, equipment, and branch operations.',
+  },
+  {
     period: 'Now',
     title: 'Currently learning',
     place: 'NestJS, Django, and Angular',
