@@ -1,5 +1,64 @@
 export const educationPath = [
   {
+    period: 'November 21–22, 2026',
+    title: '1st place · Cursor Hackathon Jimma',
+    place: 'Jimma University · Jimma, Ethiopia',
+    status: 'Certificate of achievement',
+    tags: ['Hackathon', '1st place'],
+    href: '/Girma-Ashetu-1st-Place-Cursor-Hackathon-Jimma.pdf',
+    action: 'View certificate (PDF)',
+    certificate: '/cursor-hackathon-certificate.webp',
+    text: 'Awarded first place at Cursor Hackathon Jimma. View the original certificate for the event and award details.',
+  },
+  {
+    "period": "April 19, 2025",
+    "title": "Ethical Hacker",
+    "place": "Cisco Networking Academy",
+    "status": "Course completed",
+    "tags": [
+      "Cybersecurity",
+      "Ethical hacking"
+    ],
+    "href": "/ethical-hacker-certificate.png",
+    "action": "View certificate",
+    "certificate": "/ethical-hacker-certificate.webp",
+    "certificateWidth": 961,
+    "certificateHeight": 654,
+    "text": "Completed Ethical Hacker through the Cisco Networking Academy program. The supplied certificate records completion on April 19, 2025."
+  },
+  {
+    "period": "October 4, 2025",
+    "title": "Python Essentials 2",
+    "place": "Cisco Networking Academy",
+    "status": "Course completed",
+    "tags": [
+      "Python",
+      "Course completion"
+    ],
+    "href": "/python-essentials-2-certificate.png",
+    "action": "View certificate",
+    "certificate": "/python-essentials-2-certificate.webp",
+    "certificateWidth": 959,
+    "certificateHeight": 650,
+    "text": "Completed Python Essentials 2 through the Cisco Networking Academy program. The supplied certificate records completion on October 4, 2025."
+  },
+  {
+    "period": "October 3, 2025",
+    "title": "Python Essentials 1",
+    "place": "Cisco Networking Academy",
+    "status": "Course completed",
+    "tags": [
+      "Python",
+      "Course completion"
+    ],
+    "href": "/python-essentials-1-certificate.png",
+    "action": "View certificate",
+    "certificate": "/python-essentials-1-certificate.webp",
+    "certificateWidth": 790,
+    "certificateHeight": 541,
+    "text": "Completed Python Essentials 1 through the Cisco Networking Academy program. The supplied certificate records completion on October 3, 2025."
+  },
+  {
     period: '2022 — Present',
     title: 'Software engineering',
     place: 'Jimma Institute of Technology',
