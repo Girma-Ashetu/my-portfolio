@@ -6,7 +6,7 @@ function createContactHandler({ db, notify, allow }) {
       const decision = allow(req);
       if (decision?.ok === false) {
         res.setHeader('Retry-After', String(decision.retryAfter || 60));
-        return res.status(429).json({ message: 'Too many messages from this connection. Please wait a little while, or email girme405@gmail.com directly.' });
+        return res.status(429).json({ message: 'Too many messages from this connection. Please wait a little while, or email seniashetu@gmail.com directly.' });
       }
     }
     let stored = false;
@@ -23,7 +23,7 @@ function createContactHandler({ db, notify, allow }) {
     try {
       if (await notify(name, email, message)) return res.status(201).json({ message: 'Your message has been emailed.' });
     } catch (err) { console.error('Contact delivery unavailable:', err.code || 'MAIL_ERROR'); }
-    return res.status(503).json({ message: 'Your message could not be delivered. Please email girme405@gmail.com directly.' });
+    return res.status(503).json({ message: 'Your message could not be delivered. Please email seniashetu@gmail.com directly.' });
   };
 }
 module.exports = { createContactHandler };

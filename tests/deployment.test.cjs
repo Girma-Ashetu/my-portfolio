@@ -46,6 +46,8 @@ test('contact email escapes submitted HTML and preserves confirmed owner deliver
   assert.ok(sent[0].html.includes('&lt;img src=x&gt;'));
   assert.ok(!sent[0].html.includes('<script>'));
   assert.equal(sent[0].replyTo, 'visitor@example.com');
+  assert.equal(sent[0].to, 'seniashetu@gmail.com');
+  assert.equal(sent[0].from.address, 'owner@example.com');
 });
 
 test('a disconnected inbox never reports a successful empty list or deletion', async () => {
@@ -72,4 +74,13 @@ test('real mail transport can compile the portfolio templates without sending em
   const transport = nodemailer.createTransport({ jsonTransport: true });
   const notify = createContactNotifier({ env: { GMAIL_USER: 'owner@example.com', GMAIL_APP_PASSWORD: 'test-only' }, createTransport: () => transport });
   assert.equal(await notify('Visitor', 'visitor@example.com', 'A project inquiry.'), true);
+});
+
+test('contact recipient can differ from the authenticated sender', async () => {
+  const { createContactNotifier } = require('../contact-mail');
+  const sent = [];
+  const notify = createContactNotifier({ env: { GMAIL_USER: 'sender@example.com', GMAIL_APP_PASSWORD: 'test-only', CONTACT_TO_EMAIL: 'inbox@example.com' }, createTransport: () => ({ sendMail: async mail => sent.push(mail) }) });
+  assert.equal(await notify('Visitor', 'visitor@example.com', 'Hello'), true);
+  assert.equal(sent[0].to, 'inbox@example.com');
+  assert.equal(sent[0].from.address, 'sender@example.com');
 });
