@@ -1,3 +1,4 @@
+import CertificateStudio from '../components/CertificateStudio';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useBlocker } from 'react-router-dom';
 import LeaveChangesDialog from '../components/LeaveChangesDialog';
@@ -32,11 +33,12 @@ export default function Admin() {
   const [recovery, setRecovery] = useState(readStudioRecovery);
   const [recoveryWarning, setRecoveryWarning] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
+  const [certificateDirty, setCertificateDirty] = useState(false);
   const editor = form || demo;
-  const dirty = Boolean(editor && JSON.stringify(editor) !== baseline);
+  const dirty = certificateDirty || Boolean(editor && JSON.stringify(editor) !== baseline);
   const blocker = useBlocker(Boolean(token) && dirty);
   const preserveEdits = useCallback(() => {
-    if (!dirty) return;
+    if (!dirty || !editor) return;
     const saved = writeStudioRecovery(form ? 'project' : 'demo', editor, baseline);
     if (saved) { setRecovery(saved); setRecoveryWarning(''); }
     else setRecoveryWarning('This browser could not keep a recovery copy. Keep this tab open until you save.');
@@ -91,7 +93,7 @@ export default function Admin() {
     setNotice({ type: 'success', text: 'Edits recovered. Review all details and visibility before saving; nothing was published automatically.' });
   }
   function keepForLater() {
-    if (!dirty) return;
+    if (!dirty || !editor) return;
     const saved = writeStudioRecovery(form ? 'project' : 'demo', editor, baseline);
     if (!saved) { setRecoveryWarning('This browser could not keep a recovery copy. Keep editing here until you can save.'); return; }
     setRecovery(saved); setRecoveryWarning(''); setForm(null); setDemo(null); setPreview(false); setFieldErrors({});
@@ -238,9 +240,10 @@ export default function Admin() {
     {leaveWarning}
     {preview && form && <ProjectDetails project={{ ...form, title: form.title || 'Untitled project' }} preview onClose={() => setPreview(false)} />}
     <div className="studio-section-head"><div><p className="studio-eyebrow">YOUR CONTENT, IN YOUR CONTROL</p><h1>Portfolio studio.</h1></div><div className="studio-actions"><Link className="studio-button secondary" to="/projects">View portfolio</Link><button disabled={busy} className="studio-button secondary" onClick={() => requestAction(logout)}>Sign out</button></div></div>
-    <div className="studio-admin-tabs"><button aria-pressed={tab === 'projects'} onClick={() => { requestAction(() => { closeEditor(); setTab('projects'); setNotice(null); }); }}>Projects <span>{loading || loadErrors.projects ? '—' : projects.filter(project => !project.deleted_at).length}</span></button><button aria-pressed={tab === 'messages'} onClick={() => { requestAction(() => { closeEditor(); setTab('messages'); setNotice(null); }); }}>Messages <span>{loading || loadErrors.messages ? '—' : messages.length}</span></button></div>
+    <div className="studio-admin-tabs"><button aria-pressed={tab === 'certificates'} onClick={() => requestAction(() => { closeEditor(); setTab('certificates'); setNotice(null); })}>Certificates</button><button aria-pressed={tab === 'projects'} onClick={() => { requestAction(() => { closeEditor(); setTab('projects'); setNotice(null); }); }}>Projects <span>{loading || loadErrors.projects ? '—' : projects.filter(project => !project.deleted_at).length}</span></button><button aria-pressed={tab === 'messages'} onClick={() => { requestAction(() => { closeEditor(); setTab('messages'); setNotice(null); }); }}>Messages <span>{loading || loadErrors.messages ? '—' : messages.length}</span></button></div>
     {status}
-    {recovery && !editor && <aside className="studio-recovery-banner" aria-labelledby="recovery-heading"><div><p className="studio-eyebrow">UNFINISHED EDITS</p><h2 id="recovery-heading">Pick up where you left off.</h2><p>{recovery.kind === 'demo' ? 'Demo edits' : 'Project edits'} for <strong>{recovery.data.title || 'Untitled project'}</strong>, kept at {new Date(recovery.savedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. This tab keeps a recovery copy for up to 24 hours. These edits have not been saved to the server.</p></div><div className="studio-actions"><button className="studio-button" disabled={busy || loading || Boolean(loadErrors.projects)} onClick={restoreEdits}>Recover edits</button><button className="studio-button secondary" disabled={busy} onClick={discardRecovery}>Discard recovery copy</button></div></aside>}
+    {tab === 'certificates' && <CertificateStudio api={api} token={token} onDirty={setCertificateDirty} />}
+    {recovery && !editor && tab !== 'certificates' && <aside className="studio-recovery-banner" aria-labelledby="recovery-heading"><div><p className="studio-eyebrow">UNFINISHED EDITS</p><h2 id="recovery-heading">Pick up where you left off.</h2><p>{recovery.kind === 'demo' ? 'Demo edits' : 'Project edits'} for <strong>{recovery.data.title || 'Untitled project'}</strong>, kept at {new Date(recovery.savedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. This tab keeps a recovery copy for up to 24 hours. These edits have not been saved to the server.</p></div><div className="studio-actions"><button className="studio-button" disabled={busy || loading || Boolean(loadErrors.projects)} onClick={restoreEdits}>Recover edits</button><button className="studio-button secondary" disabled={busy} onClick={discardRecovery}>Discard recovery copy</button></div></aside>}
     {recoveryWarning && <p className="studio-field-error" role="alert">{recoveryWarning}</p>}
     {loading && <p role="status">Loading your studio…</p>}
     {!loading && loadErrors[tab] && <div className="studio-admin-connection" role="alert"><div><h2>{tab === 'projects' ? 'Projects could not be loaded.' : 'Messages could not be loaded.'}</h2><p>{loadErrors[tab]}</p>{tab === 'projects' && <p>The <strong>Add demo</strong> button appears beside each loaded project. Once connected, paste your deployed app’s URL there and save it.</p>}</div><button className="studio-button secondary" disabled={busy} onClick={() => setReload(value => value + 1)}>Retry connection</button></div>}

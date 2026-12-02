@@ -86,6 +86,7 @@ app.use(express.static(clientDistPath, {
 // ── Routes ───────────────────────────────────────────────────────────────────
 
 require('./screenshot-routes').registerScreenshotRoutes(app, { db, auth });
+require('./certificate-routes').registerCertificateRoutes(app, { db, auth });
 registerProjectRoutes(app, { db, auth, upload });
 
 // In-Memory fallback store for messages

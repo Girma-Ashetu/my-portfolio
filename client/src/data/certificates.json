@@ -1,0 +1,42 @@
+[
+  {
+    "id": "builtin-0",
+    "title": "1st place · Cursor Hackathon Jimma",
+    "issuer": "Jimma University · Jimma, Ethiopia",
+    "date": "2026-11-22",
+    "description": "Awarded first place at Cursor Hackathon Jimma. View the original certificate for the event and award details.",
+    "file_url": "/Girma-Ashetu-1st-Place-Cursor-Hackathon-Jimma.pdf",
+    "preview_url": "/cursor-hackathon-certificate.webp",
+    "publication_status": "published"
+  },
+  {
+    "id": "builtin-1",
+    "title": "Ethical Hacker",
+    "issuer": "Cisco Networking Academy",
+    "date": "2025-04-19",
+    "description": "Completed Ethical Hacker through the Cisco Networking Academy program. The supplied certificate records completion on April 19, 2025.",
+    "file_url": "/ethical-hacker-certificate.png",
+    "preview_url": "/ethical-hacker-certificate.webp",
+    "publication_status": "published"
+  },
+  {
+    "id": "builtin-2",
+    "title": "Python Essentials 2",
+    "issuer": "Cisco Networking Academy",
+    "date": "2025-10-04",
+    "description": "Completed Python Essentials 2 through the Cisco Networking Academy program. The supplied certificate records completion on October 4, 2025.",
+    "file_url": "/python-essentials-2-certificate.png",
+    "preview_url": "/python-essentials-2-certificate.webp",
+    "publication_status": "published"
+  },
+  {
+    "id": "builtin-3",
+    "title": "Python Essentials 1",
+    "issuer": "Cisco Networking Academy",
+    "date": "2025-10-03",
+    "description": "Completed Python Essentials 1 through the Cisco Networking Academy program. The supplied certificate records completion on October 3, 2025.",
+    "file_url": "/python-essentials-1-certificate.png",
+    "preview_url": "/python-essentials-1-certificate.webp",
+    "publication_status": "published"
+  }
+]
