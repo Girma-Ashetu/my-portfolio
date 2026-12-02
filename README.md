@@ -43,7 +43,7 @@ Failed queries now reject instead of returning empty successful results. The stu
 
 ## Contact and delivery
 
-The contact form validates its fields and confirms receipt only after the message has been saved in MySQL or email delivery has succeeded. When both delivery paths are unavailable, it displays a direct email alternative. Configure `GMAIL_USER` and `GMAIL_APP_PASSWORD` to enable email notifications. Inquiry messages can be read and replied to from the studio.
+The contact form validates its fields and confirms receipt only after the message has been saved in MySQL or email delivery has succeeded. When both delivery paths are unavailable, it displays a direct email alternative. Configure `GMAIL_USER` and `GMAIL_APP_PASSWORD` to enable email notifications. Notifications go to `CONTACT_TO_EMAIL` (defaults to `seniashetu@gmail.com`); the authenticated Gmail sender can be a different account. Inquiry messages can be read and replied to from the studio.
 
 ## Design and performance
 
