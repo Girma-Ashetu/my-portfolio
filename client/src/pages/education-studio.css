@@ -50,3 +50,5 @@
 .education-certificate-preview{display:block;max-width:760px;margin-top:24px;border:1px solid var(--studio-line);border-radius:12px;overflow:hidden;background:#f5f5f5}
 .education-certificate-preview img{display:block;width:100%;height:auto}
 .education-certificate-preview:focus-visible{outline:3px solid var(--studio-accent);outline-offset:5px}
+
+.education-certificates{padding-block:20px 56px}

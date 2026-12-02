@@ -24,6 +24,7 @@ app.use(express.json());
 
 // Routes
 require('./screenshot-routes').registerScreenshotRoutes(app, { db, auth });
+require('./certificate-routes').registerCertificateRoutes(app, { db, auth });
 registerProjectRoutes(app, { db, auth });
 
 
