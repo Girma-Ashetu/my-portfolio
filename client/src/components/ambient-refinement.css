@@ -1,0 +1,18 @@
+/* Background-only palette and motion. Keep foreground colors and layout intact. */
+html:root{--studio-bg:#101214;--ambient-gold:#cba87938;--ambient-teal:#5eaaa32c;--ambient-dusk:#9c8fb11a;--ambient-ring:#d5b88e24;--ambient-trace:#e5c69d76}
+html:root[data-theme=light]{--studio-bg:#f6f4ef;--ambient-gold:#d1ab7933;--ambient-teal:#83b7b52b;--ambient-dusk:#b6a9ca1a;--ambient-ring:#8b705e1f;--ambient-trace:#8b705e50}
+.orbit-ambient .orbit-cinematic-field{inset:-6%;transition:transform 2.8s cubic-bezier(.16,.7,.2,1)}
+.orbit-ambient .orbit-cinematic-field>.orbit-aurora-veil{background:radial-gradient(ellipse at 86% 12%,var(--ambient-gold),transparent 48%),radial-gradient(ellipse at 9% 72%,var(--ambient-teal),transparent 51%),radial-gradient(ellipse at 58% 54%,var(--ambient-dusk),transparent 55%);opacity:1;animation:ambient-light-tide 56s ease-in-out infinite alternate;mask-image:linear-gradient(#000,#000e 70%,#0007);filter:none}
+.orbit-ambient .orbit-halo{right:-16%;top:1%;width:min(76vw,980px);border-color:var(--ambient-ring);box-shadow:0 0 60px color-mix(in srgb,var(--ambient-gold) 16%,transparent);animation:ambient-halo-tide 68s ease-in-out infinite alternate}
+.orbit-ambient .orbit-halo:before,.orbit-ambient .orbit-halo:after{border-color:var(--ambient-ring);opacity:.45}
+.orbit-ambient .orbit-halo>span{border-top-color:var(--ambient-trace);animation-duration:110s}
+.orbit-ambient .orbit-halo>span:after{width:4px;height:4px;background:var(--ambient-trace);box-shadow:0 0 14px var(--ambient-ring)}
+.orbit-ambient .orbit-orb{opacity:.25;animation:ambient-orb-tide 62s ease-in-out infinite alternate;box-shadow:0 0 16px #cba87935}
+.orbit-ambient .orb-two{animation-delay:-28s;animation-duration:76s;box-shadow:0 0 16px #83b7b52b}
+.orbit-ambient .orbit-wash{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--studio-bg) 20%,transparent) 58%,color-mix(in srgb,var(--studio-bg) 76%,transparent));pointer-events:none}
+.orbit-ambient.is-paused .orbit-cinematic-field{transition:none}
+@keyframes ambient-light-tide{from{transform:translate3d(-1%,0,0) scale(1);opacity:.72}to{transform:translate3d(2%,2%,0) scale(1.06);opacity:1}}
+@keyframes ambient-halo-tide{from{transform:translate3d(0,0,0) rotate(-25deg) scaleY(.63)}to{transform:translate3d(-16px,22px,0) rotate(-19deg) scaleY(.66)}}
+@keyframes ambient-orb-tide{from{transform:translate3d(0,0,0);opacity:.14}to{transform:translate3d(48px,-54px,0);opacity:.35}}
+@media(max-width:700px){.orbit-ambient .orbit-cinematic-field{transform:none;transition:none}.orbit-ambient .orbit-halo,.orbit-ambient .orbit-orb{display:none}.orbit-ambient .orbit-cinematic-field>.orbit-aurora-veil{animation-duration:72s}.orbit-ambient .orbit-wash{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--studio-bg) 65%,transparent))}}
+@media(prefers-reduced-motion:reduce){.orbit-ambient .orbit-cinematic-field{transform:none!important;transition:none!important}.orbit-ambient .orbit-cinematic-field>.orbit-aurora-veil,.orbit-ambient .orbit-halo,.orbit-ambient .orbit-orb{animation:none!important}}
