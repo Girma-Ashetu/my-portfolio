@@ -11,6 +11,11 @@ export default function AmbientBackground() {
   }, []);
   useEffect(() => {
     const media = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    if (paused || hidden) {
+      scene.current?.style.setProperty('--pointer-x', '0px');
+      scene.current?.style.setProperty('--pointer-y', '0px');
+      return;
+    }
     let frame = 0;
     const reset = () => { scene.current?.style.setProperty('--pointer-x', '0px'); scene.current?.style.setProperty('--pointer-y', '0px'); };
     const move = event => {
@@ -27,7 +32,7 @@ export default function AmbientBackground() {
     document.documentElement.addEventListener('pointerleave', reset);
     media.addEventListener('change', reset);
     return () => { cancelAnimationFrame(frame); window.removeEventListener('pointermove', move); document.documentElement.removeEventListener('pointerleave', reset); media.removeEventListener('change', reset); };
-  }, [paused]);
+  }, [paused, hidden]);
   return <>
     <div ref={scene} className={'orbit-ambient' + (paused || hidden ? ' is-paused' : '')} aria-hidden="true">
       <div className="orbit-cinematic-field">

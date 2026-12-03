@@ -59,6 +59,8 @@ export function withShowcaseNotes(project) {
 }
 
 export function projectImage(value) {
+  const responsive = /^\/?(phms-dashboard|jcsms-home)\.png$/.exec(value || '');
+  if (responsive) return '/' + responsive[1] + '.webp';
   if (/^\/?portfolio\.png$/.test(value || '')) return '/portfolio-home-real.jpg';
   if (safeUrl(value)) return value;
   const optimized = /^(?:\/)?(bank|portfolio|csms|cyber|ecommerce|cloud)\.png$/.exec(value || '');

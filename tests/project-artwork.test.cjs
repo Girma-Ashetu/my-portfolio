@@ -1,5 +1,13 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+
+test('uses compressed local screenshots without rewriting custom image URLs', async () => {
+  const { projectImage } = await import('../client/src/data/projects.js');
+  assert.equal(projectImage('phms-dashboard.png'), '/phms-dashboard.webp');
+  assert.equal(projectImage('/jcsms-home.png'), '/jcsms-home.webp');
+  assert.equal(projectImage('https://example.com/phms-dashboard.png'), 'https://example.com/phms-dashboard.png');
+  assert.equal(projectImage('/api/screenshots/custom'), '/api/screenshots/custom');
+});
 test('replaces the legacy AI artwork while preserving custom screenshots', async () => {
   const { isLegacyArtwork } = await import('../client/src/data/projectArtwork.js');
   for (const path of ['/project_ai.png', 'background.png', '/bank-optimized.jpg', 'cyber.png', '', null]) assert.equal(isLegacyArtwork(path), true);

@@ -82,13 +82,14 @@ export default function ProjectGrid({ limit, filterable = false, featured = fals
     let active = true;
     const update = data => { if (active) apply(data, 'ready'); };
     const refresh = () => loadProjects({ force: true }).then(update).catch(() => { if (active) apply(fallbackProjects, 'offline'); });
+    const onFocus = () => loadProjects().then(update).catch(() => { if (active) apply(fallbackProjects, 'offline'); });
     const onStorage = event => { if (event.key === 'portfolio_projects_updated') { invalidateProjects(); refresh(); } };
     const unsubscribe = subscribeProjects(update);
     loadProjects().then(update).catch(() => { if (active) apply(fallbackProjects, 'offline'); });
     window.addEventListener(PROJECTS_UPDATED, refresh);
-    window.addEventListener('focus', refresh);
+    window.addEventListener('focus', onFocus);
     window.addEventListener('storage', onStorage);
-    return () => { active = false; unsubscribe(); window.removeEventListener(PROJECTS_UPDATED, refresh); window.removeEventListener('focus', refresh); window.removeEventListener('storage', onStorage); };
+    return () => { active = false; unsubscribe(); window.removeEventListener(PROJECTS_UPDATED, refresh); window.removeEventListener('focus', onFocus); window.removeEventListener('storage', onStorage); };
   }, []);
   useEffect(() => {
     const selected = projects.find(project => String(project.id) === selectedId);
