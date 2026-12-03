@@ -1,4 +1,6 @@
 /* Reading rhythm and card structure share the existing theme tokens. */
+#main-content>.studio-loading{min-height:60vh;min-height:60svh;display:grid;place-items:center}
+.studio-page .studio-tags span{max-width:100%;overflow-wrap:anywhere}
 .studio-page :is(h1,h2,h3),.studio-dialog :is(h2,h3){overflow-wrap:anywhere}
 .studio-page :is(h2,h3),.studio-dialog h3{letter-spacing:-.025em;line-height:1.24}
 .studio-page p,.studio-dialog p{line-height:1.8}
