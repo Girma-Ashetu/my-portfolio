@@ -53,12 +53,19 @@ export function listedProjects(projects) {
 }
 
 export function withShowcaseNotes(project) {
+  // Upgrade only the retired JCSMS tunnel; retain any newer Studio demo edits.
+  if (safeUrl(project?.link) === jcsmsShowcase.link && project.demo_url === 'https://results-parties-ratios-pro.trycloudflare.com/') {
+    const story = typeof project.case_study === 'object' && project.case_study ? project.case_study : null;
+    project = { ...project, demo_url: jcsmsShowcase.demo_url,
+      ...(story?.outcome?.includes('temporary Cloudflare Tunnel') ? { case_study: { ...story, outcome: jcsmsShowcase.case_study.outcome } } : {}) };
+  }
   const notes = fallbackProjects.find(item => projectSlug(item) === projectSlug(project));
   if (!notes || hasCaseStudy(project?.case_study)) return project;
   return { ...project, case_study: notes.case_study };
 }
 
 export function projectImage(value) {
+  if (/^\/?jcsms-home\.png$/.test(value || '')) return '/jcsms-vercel-home.webp';
   const responsive = /^\/?(phms-dashboard|jcsms-home)\.png$/.exec(value || '');
   if (responsive) return '/' + responsive[1] + '.webp';
   if (/^\/?portfolio\.png$/.test(value || '')) return '/portfolio-home-real.jpg';
