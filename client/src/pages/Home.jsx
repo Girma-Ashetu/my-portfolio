@@ -10,7 +10,7 @@ export default function Home() {
   const [copyStatus, setCopyStatus] = useState('');
   async function copyEmail() {
     try {
-      await navigator.clipboard.writeText('girme405@gmail.com');
+      await navigator.clipboard.writeText('seniashetu@gmail.com');
       setCopyStatus('Email copied. Ready to paste.');
     } catch {
       setCopyStatus('Copy unavailable. Use the email link below.');
@@ -23,7 +23,7 @@ export default function Home() {
         <p className="orbit-hello">Hello, I’m</p><h1>Girma Ashetu<span>Full-stack developer<span className="orbit-cursor" aria-hidden="true">_</span></span></h1>
         <p className="studio-intro"><strong>I’m Girma.</strong> I turn everyday problems into responsive interfaces and connected applications—bringing the frontend, backend, and data together.</p>
         <div className="studio-actions"><a className="studio-button" href="#work-heading">Explore my work</a><a className="studio-button secondary" href={resumeUrl} download>Download CV</a></div>
-        <div className="home-social-links" aria-label="Professional profiles"><a href="https://github.com/Girma-Ashetu" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/girma-ashetu-a146b9422" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:girme405@gmail.com">Email me</a></div>
+        <div className="home-social-links" aria-label="Professional profiles"><a href="https://github.com/Girma-Ashetu" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/girma-ashetu-a146b9422" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:seniashetu@gmail.com">Email me</a></div>
         <div className="studio-hero-footnote"><span><small>BASED IN</small>Jimma, Ethiopia</span><span><small>MY DISCIPLINE</small>Full-stack development</span></div>
       </div>
       <div className="orbit-hero-panel">
@@ -51,6 +51,6 @@ export default function Home() {
       ].map(step => <article key={step.title}><div className={'home-process-icon ' + step.icon} aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5">{step.icon === 'discover' ? <><circle cx="14" cy="14" r="8"/><path d="m20 20 7 7M10 14h8m-4-4v8"/></> : step.icon === 'build' ? <><rect x="4" y="5" width="24" height="22" rx="3"/><path d="M4 12h24m-14 5-4 3 4 3m4-6 4 3-4 3"/></> : <><path d="M25 12a10 10 0 1 0 1 9M25 5v8h-8m-7 4 4 4 7-8"/></>}</svg></div><h3>{step.title}</h3><p>{step.text}</p></article>)}</div>
     </section>
     <section className="studio-container home-about" aria-labelledby="home-about-heading"><div className="home-about-title"><p className="studio-eyebrow">THE PERSON BEHIND THE CODE</p><h2 id="home-about-heading">A curious mind.<br /><span>A builder’s mindset.</span></h2><Link to="/about">Get to know me</Link></div><div className="home-about-story"><p>I’m studying software engineering at Jimma Institute of Technology. Building real applications helps me turn what I learn into something tangible.</p><p>My Student Record System brought the frontend, backend, and database together in one school-focused application—an academic team project I implemented across the stack.</p><dl><div><dt>EDUCATION</dt><dd>Software engineering · JiT</dd></div><div><dt>BASED IN</dt><dd>Jimma, Ethiopia</dd></div><div><dt>EXPLORING</dt><dd>NestJS, Django & Angular</dd></div></dl></div></section>
-    <aside id="home-contact" className="studio-container home-direct-contact" aria-label="Direct contact"><div><span className="studio-eyebrow">PREFER EMAIL?</span><a href="mailto:girme405@gmail.com">girme405@gmail.com</a></div><div className="home-direct-copy"><button className="home-copy-email" onClick={copyEmail}>Copy email address</button><p className="home-copy-status" role="status">{copyStatus}</p></div></aside>
+    <aside id="home-contact" className="studio-container home-direct-contact" aria-label="Direct contact"><div><span className="studio-eyebrow">PREFER EMAIL?</span><a href="mailto:seniashetu@gmail.com">seniashetu@gmail.com</a></div><div className="home-direct-copy"><button className="home-copy-email" onClick={copyEmail}>Copy email address</button><p className="home-copy-status" role="status">{copyStatus}</p></div></aside>
   </div>;
 }
