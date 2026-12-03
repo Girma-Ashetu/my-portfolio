@@ -14,14 +14,15 @@ function createContactHandler({ db, notify, allow }) {
       const [result] = await db.query('INSERT INTO messages (name, email, message) VALUES (?, ?, ?)', [name.trim(), email.trim(), message.trim()]);
       stored = Boolean(result.insertId);
     } catch (err) { console.error('Contact storage unavailable:', err.code); }
+    let emailed = false;
     if (stored) {
       // Serverless runtimes may freeze work scheduled after the response is sent.
-      try { await notify(name, email, message); }
+      try { emailed = Boolean(await notify(name, email, message)); }
       catch (err) { console.error('Contact email unavailable:', err.code || 'MAIL_ERROR'); }
-      return res.status(201).json({ message: 'Your message has been received.' });
+      return res.status(201).json({ message: emailed ? 'Your message was saved and an email notification was sent.' : 'Your message was saved in my inbox.', delivery: { stored: true, emailed } });
     }
     try {
-      if (await notify(name, email, message)) return res.status(201).json({ message: 'Your message has been emailed.' });
+      if (await notify(name, email, message)) return res.status(201).json({ message: 'Your message has been emailed.', delivery: { stored: false, emailed: true } });
     } catch (err) { console.error('Contact delivery unavailable:', err.code || 'MAIL_ERROR'); }
     return res.status(503).json({ message: 'Your message could not be delivered. Please email seniashetu@gmail.com directly.' });
   };
