@@ -7,6 +7,8 @@ test('uses compressed local screenshots without rewriting custom image URLs', as
   assert.equal(projectImage('/jcsms-home.png'), '/jcsms-vercel-home.webp');
   assert.equal(projectImage('https://example.com/phms-dashboard.png'), 'https://example.com/phms-dashboard.png');
   assert.equal(projectImage('/api/screenshots/custom'), '/api/screenshots/custom');
+  assert.equal(projectImage('/api/screenshots/0158a025-efe9-4f4c-b800-0460dd0b587b'), '/jcsms-vercel-home.webp');
+  assert.equal(projectImage('/api/screenshots/23ac3f92-3944-4c17-a084-3b5375fc896a'), '/phms-dashboard.webp');
 });
 test('replaces the legacy AI artwork while preserving custom screenshots', async () => {
   const { isLegacyArtwork } = await import('../client/src/data/projectArtwork.js');

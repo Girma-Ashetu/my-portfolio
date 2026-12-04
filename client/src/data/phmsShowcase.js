@@ -5,6 +5,7 @@ export const phmsShowcase = {
   long_description: 'PHMS brings photography-studio workflows into one staff application: taking an order, tracking payments, coordinating editing and deliverables, and managing equipment and branch administration. Built with Angular, NestJS, and PostgreSQL. A deployed web demo is available.',
   technologies: 'Angular, TypeScript, NestJS, PostgreSQL, TypeORM, Tailwind CSS',
   link: 'https://github.com/Girma-Ashetu/PHMS',
+  source_visibility: 'private',
   demo_url: 'https://phms-delta.vercel.app/',
   image_url: 'phms-dashboard.png',
   featured: false,

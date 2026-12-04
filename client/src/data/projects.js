@@ -38,6 +38,12 @@ export function safeUrl(value) {
   try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? url.href : null; } catch { return null; }
 }
 
+export function publicSourceUrl(project) {
+  const url = safeUrl(project?.link);
+  const showcase = fallbackProjects.find(item => safeUrl(item.link) === url);
+  return project?.source_visibility === 'private' || showcase?.source_visibility === 'private' ? null : url;
+}
+
 export function projectSlug(project) {
   return String(project?.title || 'project').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'project';
 }
@@ -65,6 +71,12 @@ export function withShowcaseNotes(project) {
 }
 
 export function projectImage(value) {
+  // Replace only the two known original uploads with their optimized assets.
+  const originalUploads = {
+    '/api/screenshots/0158a025-efe9-4f4c-b800-0460dd0b587b': '/jcsms-vercel-home.webp',
+    '/api/screenshots/23ac3f92-3944-4c17-a084-3b5375fc896a': '/phms-dashboard.webp',
+  };
+  if (originalUploads[value]) return originalUploads[value];
   if (/^\/?jcsms-home\.png$/.test(value || '')) return '/jcsms-vercel-home.webp';
   const responsive = /^\/?(phms-dashboard|jcsms-home)\.png$/.exec(value || '');
   if (responsive) return '/' + responsive[1] + '.webp';
