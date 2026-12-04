@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import ProjectVisual from '../components/ProjectVisual';
 import { caseStudySections } from '../data/caseStudies';
-import { fallbackProjects, listedProjects, projectSlug, safeUrl, withShowcaseNotes } from '../data/projects';
+import { fallbackProjects, listedProjects, projectSlug, safeUrl, publicSourceUrl, withShowcaseNotes } from '../data/projects';
 import { loadProjects } from '../data/projectStore';
 import './project-page.css';
 
@@ -44,7 +44,7 @@ export default function ProjectPage() {
   if (status === 'loading') return <section className="studio-page studio-container project-story"><p role="status">Loading project…</p></section>;
   if (!project) return <section className="studio-page studio-container project-story"><h1 id="project-page-title">Project not found</h1><p>This address is not one of the published projects.</p><Link className="studio-button" to="/projects">Back to selected work</Link></section>;
 
-  const source = safeUrl(project.link);
+  const source = publicSourceUrl(project);
   const demo = safeUrl(project.demo_url);
   const sections = caseStudySections(project.case_study);
   const pageUrl = '/projects/' + projectSlug(project);
@@ -69,7 +69,7 @@ export default function ProjectPage() {
       <h1 id="project-page-title">{project.title}</h1>
       <p className="studio-detail-description">{project.long_description || project.description}</p>
     </header>
-    <dl className="case-study-overview"><div><dt>Demo status</dt><dd>{demo ? demoLabel(demo) + ' available' : 'Not published yet'}</dd></div>{source && <div><dt>Source</dt><dd>Public repository</dd></div>}</dl>
+    <dl className="case-study-overview"><div><dt>Demo status</dt><dd>{demo ? demoLabel(demo) + ' available' : 'Not published yet'}</dd></div>{project.link && <div><dt>Source</dt><dd>{source ? 'Public repository' : 'Private repository'}</dd></div>}</dl>
     <div className="studio-tags">{String(project.technologies || '').split(',').filter(Boolean).map(tech => <span key={tech}>{tech.trim()}</span>)}</div>
     <div className="studio-actions project-story-actions">
       {demo && <a className="studio-button" href={demo} target="_blank" rel="noopener noreferrer">{demoLabel(demo)} <span aria-hidden="true">↗</span></a>}

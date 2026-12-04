@@ -1,6 +1,15 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 
+test('private PHMS source stays listed without a public source-code link', async () => {
+  const { publicSourceUrl, listedProjects } = await import('../client/src/data/projects.js');
+  const privateProject = { link: 'https://github.com/Girma-Ashetu/PHMS' };
+  assert.equal(publicSourceUrl(privateProject), null);
+  assert.equal(listedProjects([privateProject]).length, 1);
+  assert.equal(publicSourceUrl({ link: 'https://github.com/Girma-Ashetu/JCSMS' }), 'https://github.com/Girma-Ashetu/JCSMS');
+  assert.equal(publicSourceUrl({ link: 'https://example.com/repo', source_visibility: 'private' }), null);
+});
+
 test('JCSMS uses its new Vercel demo and upgrades retired tunnel records only', async () => {
   const { jcsmsShowcase } = await import('../client/src/data/jcsmsShowcase.js');
   const { withShowcaseNotes } = await import('../client/src/data/projects.js');

@@ -1,13 +1,13 @@
 export const educationPath = [
   {
-    period: '2022 — Present',
+    period: 'In progress · Expected July 2028',
     title: 'Software engineering',
     place: 'Jimma Institute of Technology',
     status: 'In progress',
     tags: ['Programming', 'Databases', 'Software design'],
     href: '/skills',
     action: 'Explore my toolkit',
-    text: 'Studying software engineering in Jimma, Ethiopia. Coursework covers programming, databases, and software design, and projects are where that study becomes something you can use.',
+    text: 'Studying software engineering in Jimma, Ethiopia, with expected graduation in July 2028. Coursework covers programming, databases, and software design, and projects are where that study becomes something you can use.',
   },
   {
     period: 'Academic team project',
@@ -49,6 +49,6 @@ export const educationPath = [
     tags: ['NestJS', 'Django', 'Angular'],
     href: '/skills',
     action: 'See my learning focus',
-    text: 'These frameworks are part of my study. They are not yet the stack of a published project.',
+    text: 'Continuing to study Django and deepen my Angular and NestJS skills. Angular and NestJS are already used in my Photo House Management System project.',
   },
 ];
