@@ -11,7 +11,7 @@
 .studio-phone-frame {
   width: auto;
   height: clamp(230px, 32vw, 370px);
-  aspect-ratio: 430 / 932;
+  aspect-ratio: 430 / 780;
   border: 6px solid #172b24;
   border-radius: 28px;
   overflow: hidden;
