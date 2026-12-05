@@ -7,6 +7,7 @@ const legacyArtwork = new Set([
 export function projectType(project) {
   const title = String(project.title || '').toLowerCase();
   const tech = String(project.technologies || '').toLowerCase();
+  if (/flutter|react native/.test(tech)) return 'mobile';
   if (/security|scanner|vulnerab/.test(title)) return 'security';
   if (/finance|budget|expense/.test(title)) return 'finance';
   if (/bank/.test(title)) return 'banking';
@@ -26,6 +27,7 @@ export function isLegacyArtwork(value) {
 }
 
 export const projectCategories = {
+  mobile: 'Mobile application',
   security: 'Security tooling', finance: 'Mobile application', banking: 'Desktop application',
   commerce: 'Commerce platform', academic: 'Academic system', storage: 'Cloud application',
   pipeline: 'Cloud & delivery', portfolio: 'Developer portfolio', application: 'Software application',
