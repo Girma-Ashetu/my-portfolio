@@ -55,6 +55,7 @@ function matches(project, filter) {
   const tech = String(project.technologies || '').toLowerCase();
   if (filter === 'Live demos') return Boolean(safeUrl(project.demo_url));
   if (filter === 'Web') return /react|angular|nestjs|django|express|node|javascript|html|web/.test(tech);
+  if (filter === 'Mobile') return /flutter|react native|android|ios/.test(tech);
   return true;
 }
 export default function ProjectGrid({ limit, filterable = false, featured = false }) {
@@ -95,7 +96,7 @@ export default function ProjectGrid({ limit, filterable = false, featured = fals
     const selected = projects.find(project => String(project.id) === selectedId);
     if (selected) navigate('/projects/' + projectSlug(selected), { replace: true });
   }, [selectedId, projects, navigate]);
-  const filters = ['All', 'Live demos', 'Web'].filter(item => item === 'All' || projects.some(project => matches(project, item)));
+  const filters = ['All', 'Live demos', 'Web', 'Mobile'].filter(item => item === 'All' || projects.some(project => matches(project, item)));
   const matching = [...projects].filter(project => matches(project, filters.includes(filter) ? filter : 'All') && [project.title, project.description, project.technologies].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
   if (sort === 'name') matching.sort((a, b) => a.title.localeCompare(b.title));
   const visible = matching.slice(0, limit);

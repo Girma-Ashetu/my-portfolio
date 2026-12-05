@@ -8,6 +8,7 @@ test('private PHMS source stays listed without a public source-code link', async
   assert.equal(listedProjects([privateProject]).length, 1);
   assert.equal(publicSourceUrl({ link: 'https://github.com/Girma-Ashetu/JCSMS' }), 'https://github.com/Girma-Ashetu/JCSMS');
   assert.equal(publicSourceUrl({ link: 'https://example.com/repo', source_visibility: 'private' }), null);
+  assert.equal(publicSourceUrl({ link: 'https://github.com/Girma-Ashetu/bet_kiray' }), null);
 });
 
 test('JCSMS uses its new Vercel demo and upgrades retired tunnel records only', async () => {
@@ -21,7 +22,7 @@ test('JCSMS uses its new Vercel demo and upgrades retired tunnel records only', 
 
 test('the public catalogue keeps only repository-backed projects', async () => {
   const { fallbackProjects, listedProjects, projectSlug, hasOwnRepository } = await import('../client/src/data/projects.js');
-  assert.deepEqual(listedProjects(fallbackProjects).map(project => project.title), ['SOS Student Record System', 'Developer Portfolio', 'Photo House Management System', 'JIT Class Schedule Management System']);
+  assert.deepEqual(listedProjects(fallbackProjects).map(project => project.title), ['SOS Student Record System', 'Developer Portfolio', 'Photo House Management System', 'JIT Class Schedule Management System', 'Bet Kiray']);
   assert.equal(projectSlug(fallbackProjects[0]), 'sos-student-record-system');
   assert.equal(hasOwnRepository({ link: 'https://github.com/Girma-Ashetu' }), false);
   assert.equal(hasOwnRepository({ link: 'https://github.com/Girma-Ashetu/SOS-SRS' }), true);
