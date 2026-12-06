@@ -139,3 +139,24 @@
 .home-opportunity>a:hover{color:var(--studio-text)}
 .home-opportunity>a:focus-visible{outline:3px solid var(--studio-accent);outline-offset:4px;border-radius:4px}
 @media(max-width:700px){.home-opportunity{padding:14px 16px;gap:4px 14px}.home-opportunity>a{white-space:normal}}
+
+/* Keep the main introduction and project actions easy to scan. */
+.studio-home .studio-hero-copy>.studio-actions{margin-top:24px;gap:12px}
+.studio-home .home-opportunity{margin-block:20px 0;padding-block:10px}
+.studio-home .home-social-links{margin-top:20px}
+.studio-home .studio-featured-grid .studio-card-links{align-items:center;row-gap:12px}
+.studio-home .studio-featured-grid .studio-card-links>.studio-note{font-size:.85rem}
+.studio-home .studio-section-summary p{max-width:42ch}
+@media(min-width:701px){
+ .studio-home .studio-featured-grid>.studio-project-card:not(:first-child) .studio-card-content>p{min-height:5.4em}
+}
+@media(max-width:700px){
+ .studio-home .studio-hero{padding-top:32px;gap:28px}
+ .studio-home .studio-hero-copy>.studio-actions{margin-top:20px}
+ .studio-home .studio-hero-copy>.studio-actions>.studio-button{flex:1 1 140px;padding-inline:16px}
+ .studio-home .home-opportunity{margin-top:18px}
+ .studio-home .home-section-nav{gap:8px 20px;padding-block:16px}
+ .studio-home .home-section-nav>a{display:inline-flex;align-items:center;min-height:44px}
+ .studio-home .orbit-terminal-body{min-height:240px}
+ .studio-home .studio-featured-grid .studio-card-content{padding:24px 20px}
+}

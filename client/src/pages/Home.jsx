@@ -22,11 +22,11 @@ export default function Home() {
         <p className="studio-eyebrow"><span className="studio-small-mark" aria-hidden="true" /> DESIGN · DEVELOP · KEEP LEARNING</p>
         <p className="orbit-hello">Hello, I’m</p><h1>Girma Ashetu<span>Full-stack developer<span className="orbit-cursor" aria-hidden="true">_</span></span></h1>
         <p className="studio-intro"><strong>I’m Girma.</strong> I turn everyday problems into responsive interfaces and connected applications—bringing the frontend, backend, and data together.</p>
+        <div className="studio-actions"><a className="studio-button" href="#work-heading">Explore my work</a><a className="studio-button secondary" href={resumeUrl} download>Download CV</a></div>
         <aside className="home-opportunity" aria-label="Work opportunities">
           <div><span className="home-opportunity-label"><span aria-hidden="true" />Let’s talk opportunities</span><p>Internships, freelance projects & collaboration.</p></div>
           <Link to="/contact" aria-label="Discuss an internship, freelance project, or collaboration">Get in touch <span aria-hidden="true">↗</span></Link>
         </aside>
-        <div className="studio-actions"><a className="studio-button" href="#work-heading">Explore my work</a><a className="studio-button secondary" href={resumeUrl} download>Download CV</a></div>
         <div className="home-social-links" aria-label="Professional profiles"><a href="https://github.com/Girma-Ashetu" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/girma-ashetu-a146b9422" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:seniashetu@gmail.com">Email me</a></div>
         <div className="studio-hero-footnote"><span><small>BASED IN</small>Jimma, Ethiopia</span><span><small>MY DISCIPLINE</small>Full-stack development</span></div>
       </div>
@@ -37,7 +37,7 @@ export default function Home() {
     </header>
     <nav className="studio-container home-section-nav" aria-label="Explore this page"><span>TAKE A CLOSER LOOK</span><a href="#work-heading">Selected work</a><a href="#skills-heading">My toolkit</a><a href="#process-heading">My approach</a><a href="#home-contact">Get in touch</a></nav>
     <section className="studio-section studio-container" aria-labelledby="work-heading">
-      <div className="studio-section-head"><div><p className="studio-eyebrow">A FEW THINGS I’VE BUILT</p><h2 id="work-heading">Selected work<span className="studio-accent-dot">.</span></h2></div><div className="studio-section-summary"><p>Explore what I built, how I approached it, and what I learned along the way.</p><Link to="/projects">Explore all projects</Link></div></div>
+      <div className="studio-section-head"><div><p className="studio-eyebrow">A FEW THINGS I’VE BUILT</p><h2 id="work-heading">Selected work<span className="studio-accent-dot">.</span></h2></div><div className="studio-section-summary"><p>Try a demo, explore the implementation, or read the case study behind each project.</p><Link to="/projects">Explore all projects</Link></div></div>
       <ProjectGrid limit={3} featured />
       <div className="home-work-note"><span>THE STORY BEHIND THE SCREEN</span><p>Each project brings together the interface, the implementation, and the decisions behind it.</p><a href="https://github.com/Girma-Ashetu" target="_blank" rel="noopener noreferrer">Browse source code</a></div>
     </section>
