@@ -1,7 +1,7 @@
 /* Reading rhythm and card structure share the existing theme tokens. */
 #main-content>.studio-loading{min-height:60vh;min-height:60svh;display:grid;place-items:center}
 .studio-page .studio-tags span{max-width:100%;overflow-wrap:anywhere}
-.studio-page :is(h1,h2,h3),.studio-dialog :is(h2,h3){overflow-wrap:anywhere}
+.studio-page :is(h1,h2,h3),.studio-dialog :is(h2,h3){overflow-wrap:break-word}
 .studio-page :is(h2,h3),.studio-dialog h3{letter-spacing:-.025em;line-height:1.24}
 .studio-page p,.studio-dialog p{line-height:1.8}
 .studio-page .studio-eyebrow{line-height:1.65;letter-spacing:.13em}
@@ -36,3 +36,28 @@
  .studio-page .studio-contact-form{padding:26px 22px}
 }
 @media(prefers-reduced-motion:reduce){.studio-page .studio-contact-form :is(input,textarea){transition:none}}
+
+/* Small refinements preserve the established palette and page structure. */
+.studio-page :is(.studio-intro,.studio-detail-description){max-width:65ch}
+.studio-page :is(.studio-note,.studio-card-meta,.studio-project-count){color:var(--studio-muted)}
+.studio-page .studio-card-content{row-gap:0}
+.studio-page .studio-card-links>.studio-note{margin:0;line-height:1.6;flex:0 1 auto}
+.studio-page .studio-card-links :is(a,span){overflow-wrap:break-word}
+.studio-page .studio-tags{align-items:center;flex-wrap:wrap}
+.studio-page .studio-image-button .studio-image-caption{background:#17211ff2;color:#fff;border-color:#ffffff70;line-height:1.5}
+.studio-page :is(.studio-button,.studio-filters button,.studio-clear-filters,.studio-catalogue-notice button){transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
+.studio-page :is(button:disabled,[aria-disabled=true]){cursor:not-allowed;opacity:.65;transform:none;filter:none}
+.studio-page :is(button[aria-busy=true],button:disabled[type=submit]){cursor:progress}
+.studio-page :is(.studio-button,.studio-filters button,.studio-clear-filters,.studio-catalogue-notice button):focus-visible{outline:3px solid var(--studio-accent);outline-offset:4px}
+.studio-page :is(.studio-button,.studio-filters button,.studio-clear-filters,.studio-catalogue-notice button):active:not(:disabled){box-shadow:inset 0 0 0 2px var(--studio-line);transform:none}
+@media(max-width:700px){
+ .studio-page .studio-card-meta{font-size:.78rem;letter-spacing:.04em}
+ .studio-page .studio-card-links>.studio-note{flex-basis:100%}
+ .studio-page :is(.studio-filters button,.studio-clear-filters,.studio-catalogue-notice button){min-height:44px}
+ .studio-page .studio-actions{gap:12px;flex-wrap:wrap}
+ .studio-page .studio-actions>.studio-button{max-width:100%;white-space:normal;text-align:center}
+ .studio-page .studio-contact-form :is(input,textarea,select){font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .studio-page :is(.studio-button,.studio-filters button,.studio-clear-filters,.studio-catalogue-notice button){transition:none;transform:none}
+}
