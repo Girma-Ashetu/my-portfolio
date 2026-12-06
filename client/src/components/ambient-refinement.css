@@ -11,7 +11,7 @@ html:root[data-theme=light]{--studio-bg:#f6f4ef;--ambient-gold:#d1ab7933;--ambie
 .orbit-ambient .orb-two{animation-delay:-28s;animation-duration:76s;box-shadow:0 0 16px #83b7b52b}
 .orbit-ambient .orbit-wash{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--studio-bg) 20%,transparent) 58%,color-mix(in srgb,var(--studio-bg) 76%,transparent));pointer-events:none}
 .orbit-ambient.is-paused .orbit-cinematic-field{transition:none}
-@keyframes ambient-light-tide{from{transform:translate3d(-1%,0,0) scale(1);opacity:.72}to{transform:translate3d(2%,2%,0) scale(1.06);opacity:1}}
+@keyframes ambient-light-tide{from{transform:translate3d(-1%,0,0) scale(1);opacity:.58}to{transform:translate3d(1%,1%,0) scale(1.04);opacity:.82}}
 @keyframes ambient-halo-tide{from{transform:translate3d(0,0,0) rotate(-25deg) scaleY(.63)}to{transform:translate3d(-16px,22px,0) rotate(-19deg) scaleY(.66)}}
 @keyframes ambient-orb-tide{from{transform:translate3d(0,0,0);opacity:.14}to{transform:translate3d(48px,-54px,0);opacity:.35}}
 @media(max-width:700px){.orbit-ambient .orbit-cinematic-field{transform:none;transition:none}.orbit-ambient .orbit-halo,.orbit-ambient .orbit-orb{display:none}.orbit-ambient .orbit-cinematic-field>.orbit-aurora-veil{animation-duration:72s}.orbit-ambient .orbit-wash{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--studio-bg) 65%,transparent))}}
